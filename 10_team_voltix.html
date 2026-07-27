@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOLTIX | Athletes &amp; Ambassadors</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Montserrat:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: #c6c6c6;
+      box-shadow: 0 0 30px rgba(198, 198, 198, 0.15);
+    }
+    .glow-primary {
+      filter: drop-shadow(0 0 10px rgba(198, 198, 198, 0.5));
+    }
+    .energy-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .7; transform: scale(1.05); }
+    }
+    .ambient-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(198, 198, 198, 0.08) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(80px);
+      z-index: -1;
+    }
+    body {
+      background-color: #000000;
+      color: #e2e2e2;
+      overflow-x: hidden;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#2a2a2a",
+            "on-secondary-container": "#b5b5b5",
+            "on-primary": "#303030",
+            "primary-fixed-dim": "#c6c6c6",
+            "on-secondary-fixed": "#1b1b1b",
+            "surface-container-lowest": "#0e0e0e",
+            "surface-container": "#1f1f1f",
+            "tertiary-container": "#000000",
+            "surface-variant": "#353535",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-tertiary": "#303030",
+            "on-primary-container": "#757575",
+            "outline-variant": "#4c4546",
+            "on-primary-fixed-variant": "#474747",
+            "inverse-on-surface": "#303030",
+            "on-tertiary-container": "#757575",
+            "on-primary-fixed": "#1b1b1b",
+            "secondary-fixed": "#e2e2e2",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#c6c6c6",
+            "on-surface": "#e2e2e2",
+            "surface-container-highest": "#353535",
+            "surface-bright": "#393939",
+            "on-secondary-fixed-variant": "#474747",
+            "inverse-surface": "#e2e2e2",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#e2e2e2",
+            "surface": "#131313",
+            "secondary-container": "#474747",
+            "primary": "#c6c6c6",
+            "on-secondary": "#303030",
+            "error": "#ffb4ab",
+            "surface-tint": "#c6c6c6",
+            "surface-container-low": "#1b1b1b",
+            "on-background": "#e2e2e2",
+            "primary-fixed": "#e2e2e2",
+            "primary-container": "#000000",
+            "on-error": "#690005",
+            "on-surface-variant": "#cfc4c5",
+            "outline": "#988e90",
+            "on-tertiary-fixed-variant": "#474747",
+            "on-tertiary-fixed": "#1b1b1b",
+            "inverse-primary": "#5e5e5e",
+            "background": "#131313",
+            "surface-dim": "#131313",
+            "secondary": "#c6c6c6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "unit": "8px",
+            "container-padding-mobile": "24px",
+            "gutter": "32px",
+            "section-gap": "160px",
+            "container-padding-desktop": "80px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Montserrat"],
+            "headline-lg-mobile": ["Montserrat"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-caps": ["JetBrains Mono"],
+            "display-lg": ["Montserrat"],
+            "display-md": ["Montserrat"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+            "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+            "display-md": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#0d0d0d] border-b border-white/10 h-16 shadow-md">
+  <div class="flex items-center justify-between px-4 md:px-8 max-w-7xl mx-auto h-full text-white font-sans">
+    <!-- Brand Logo -->
+    <a href="index.html" class="flex items-center gap-2 font-bold text-xl md:text-2xl uppercase tracking-wider text-white decoration-none">
+      <span class="material-symbols-outlined text-[#00f2ff]">bolt</span>
+      <span>VOLTIX</span>
+    </a>
+
+    <!-- Top Links (Desktop) -->
+    <nav class="hidden lg:flex items-center gap-5 text-xs font-mono uppercase tracking-wider text-gray-300">
+      <a href="index.html" class="hover:text-[#00f2ff] py-1 transition-colors">Home</a>
+      <a href="02_product_spectrum.html" class="hover:text-[#00f2ff] py-1 transition-colors">Spectrum</a>
+      <a href="03_core_ingredients.html" class="hover:text-[#00f2ff] py-1 transition-colors">Science</a>
+      
+      <!-- Flavors Dropdown -->
+      <div class="relative group py-1">
+        <button class="hover:text-[#00f2ff] flex items-center gap-1 uppercase text-xs font-mono transition-colors">
+          Editions <span class="text-[10px]">▼</span>
+        </button>
+        <div class="absolute left-0 top-full hidden group-hover:flex flex-col bg-[#1a1a1a] border border-white/20 rounded-lg p-2 min-w-[180px] shadow-2xl z-50">
+          <a href="04_thunder_blue_deep_dive.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#00f2ff] rounded text-xs text-gray-200">Thunder Blue</a>
+          <a href="05_kinetic_edition.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#39ff14] rounded text-xs text-gray-200">Kinetic Edition</a>
+          <a href="06_cyber_tech_edition.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#00f2ff] rounded text-xs text-gray-200">Cyber-Tech Edition</a>
+          <a href="07_luxury_minimal_edition.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#ffac1c] rounded text-xs text-gray-200">Luxury Minimal</a>
+        </div>
+      </div>
+
+      <a href="08_sustainability.html" class="hover:text-[#00f2ff] py-1 transition-colors">Eco</a>
+      <a href="09_about_our_mission.html" class="hover:text-[#00f2ff] py-1 transition-colors">Mission</a>
+      <a href="10_team_voltix.html" class="hover:text-[#00f2ff] py-1 transition-colors">Team</a>
+      <a href="11_voltix_pulse.html" class="hover:text-[#00f2ff] py-1 transition-colors">Pulse</a>
+      <a href="12_faq_support.html" class="hover:text-[#00f2ff] py-1 transition-colors">FAQ</a>
+      <a href="13_three_js.html" class="px-2.5 py-1 bg-[#00f2ff]/20 text-[#00f2ff] border border-[#00f2ff]/40 rounded-full hover:bg-[#00f2ff] hover:text-black font-bold transition-all">3D Can</a>
+    </nav>
+
+    <!-- Mobile Button -->
+    <button onclick="var d=document.getElementById('voltix-top-menu');d.style.display=d.style.display==='block'?'none':'block';" class="lg:hidden p-2 text-white bg-white/10 rounded focus:outline-none">
+      <span class="material-symbols-outlined text-2xl">menu</span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="voltix-top-menu" style="display:none;" class="lg:hidden bg-[#0d0d0d] border-b border-white/20 px-6 py-4 font-mono text-xs space-y-2 max-h-[75vh] overflow-y-auto">
+    <a href="index.html" class="block py-1 text-white hover:text-[#00f2ff]">01. Home Landing</a>
+    <a href="02_product_spectrum.html" class="block py-1 text-white hover:text-[#00f2ff]">02. Product Spectrum</a>
+    <a href="03_core_ingredients.html" class="block py-1 text-white hover:text-[#00f2ff]">03. Core Ingredients (Science)</a>
+    <a href="04_thunder_blue_deep_dive.html" class="block py-1 text-gray-300 hover:text-[#00f2ff] pl-3">04. Thunder Blue Edition</a>
+    <a href="05_kinetic_edition.html" class="block py-1 text-gray-300 hover:text-[#39ff14] pl-3">05. Kinetic Edition</a>
+    <a href="06_cyber_tech_edition.html" class="block py-1 text-gray-300 hover:text-[#00f2ff] pl-3">06. Cyber-Tech Edition</a>
+    <a href="07_luxury_minimal_edition.html" class="block py-1 text-gray-300 hover:text-[#ffac1c] pl-3">07. Luxury Minimal Edition</a>
+    <a href="08_sustainability.html" class="block py-1 text-white hover:text-[#00f2ff]">08. Sustainability & Eco</a>
+    <a href="09_about_our_mission.html" class="block py-1 text-white hover:text-[#00f2ff]">09. About Our Mission</a>
+    <a href="10_team_voltix.html" class="block py-1 text-white hover:text-[#00f2ff]">10. Team VOLTIX</a>
+    <a href="11_voltix_pulse.html" class="block py-1 text-white hover:text-[#00f2ff]">11. VOLTIX Pulse Journal</a>
+    <a href="12_faq_support.html" class="block py-1 text-white hover:text-[#00f2ff]">12. FAQ & Support</a>
+    <a href="13_three_js.html" class="block py-1 text-[#00f2ff] font-bold">13. 3D Interactive Can</a>
+  </div>
+</header>
+<main class="relative" class="pt-20">
+<!-- Ambient backgrounds -->
+<div class="ambient-glow top-[10%] left-[-10%] opacity-40"></div>
+<div class="ambient-glow top-[50%] right-[-10%] opacity-30"></div>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-24 px-container-padding-mobile md:px-container-padding-desktop overflow-hidden">
+
+<div class="relative z-10 text-center max-w-5xl mx-auto">
+<span class="font-label-caps text-primary mb-6 block tracking-widest energy-pulse">THE POWER BEHIND THE PERFORMANCE</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg uppercase mb-8 leading-none">FUELING THE<br/><span class="text-primary glow-primary italic">ELITE</span></h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+          From the roaring engines of Formula 1 to the pixel-perfect precision of Esports, VOLTIX powers the world's most disciplined athletes. 
+          Performance isn't an option; it's our standard.
+        </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<a href="10_team_voltix.html" class="bg-primary text-on-primary font-label-caps px-10 py-4 rounded-full text-lg hover:shadow-[0_0_30px_rgba(198,198,198,0.4)] transition-all" style="display:inline-flex;align-items:center;justify-content:center;">
+            MEET THE TEAM
+          </a>
+<button class="border border-white/20 backdrop-blur-md font-label-caps px-10 py-4 rounded-full text-lg hover:bg-white/10 transition-all">
+            VIEW SCHEDULE
+          </button>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+<span class="font-label-caps text-[10px]">SCROLL</span>
+<div class="w-px h-16 bg-gradient-to-b from-primary to-transparent"></div>
+</div>
+</section>
+<!-- Team VOLTIX Bento Grid -->
+<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop max-w-[1400px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div>
+<span class="font-label-caps text-primary mb-4 block">TEAM VOLTIX</span>
+<h2 class="font-display-md text-display-md-mobile md:text-display-md">GLOBAL AMBASSADORS</h2>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:border-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Feature Card 1 -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-3xl glass-card aspect-[16/9]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic, high-speed photograph of a professional Formula 1 driver in a carbon fiber cockpit, wearing a sleek black helmet with glowing electric blue accents. The background is a motion-blurred race track at night, illuminated by neon stadium lights. The overall aesthetic is aggressive, high-contrast, and futuristic, following a luxury cyberpunk theme with deep obsidian tones and silver highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgrl8thvzt4w8vwNt6_w5TxleIsgAfKMp7Bu1bGjk6x263-igkvAbRw9c7KTAqwkMf9pwE33mZ22LPmdbBAelZzI_UVi-1eGVSmQhJtO0ZaSlJ6WtcwLIXB_dn_5aZ8HpeSw7YcPSs4Kn0msrw_sp0Pk4gE7CjjwR0cgJWDx4rwYsiaUxNDgcqp7_lumdodEvOVBf1h4kMV91YQfYAxfPONB2C1vaYru63U1eAPFZgzdseRuh5u2a6f1i_CywZsv85r7EIkB44akDt')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-12 w-full">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 rounded bg-primary text-on-primary font-label-caps text-[10px]">F1 RACING</span>
+<span class="text-white/60 font-label-caps text-[10px]">3X CHAMPION</span>
+</div>
+<h3 class="font-display-md text-white mb-2">MARCUS VANCE</h3>
+<p class="text-on-surface-variant max-w-md opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+              Pushing the limits of G-force and reaction time with VOLTIX Bio-Sync technology.
+            </p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-3xl glass-card">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A portrait of a professional female esports athlete wearing high-end LED-lit headphones. She is intensely focused on her monitor, with reflections of vibrant neon game data glowing on her face. The lighting is deep purple and electric blue. The setting is a darkened, high-tech gaming arena with architectural lighting and a cold, premium aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdtVWC2TWEX8pNJkttQs58ZNlgtwBvoiSXdgtrNrCWIFVa3W3jYQDm87dtIcfbfevZzTaul3WHMnbN2hD6erQ9M6FnGeK-2Q17sLYAy45QTJ1xmGzmoafBGABfz2ljkYtXpxhUrnxZ51HiEolb_7QjsCtY03zSeGP7-koZh0_x8RtG9JHVwd_-QvGLJbl9J7W_DSJ1H47pWs4tQG2EGIq7NksTDUlX-Lq2j2Am5qcZGl6Qc0kvnFQi0GqT0T4PHN6SIdBDBcTJLnFU')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="px-3 py-1 rounded bg-surface-variant text-white font-label-caps text-[10px] mb-4 inline-block">ESPORTS</span>
+<h3 class="font-headline-lg text-white mb-1">ELARA 'NOVA' ZHOU</h3>
+<p class="text-on-surface-variant text-sm">Strategic precision at 240FPS.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-3xl glass-card aspect-square">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A high-contrast fitness photograph of an Olympic sprinter in an explosive starting block position. Beads of sweat catch the high-key studio lighting against a dark, textured background. The runner is wearing minimal, futuristic athletic gear. The lighting creates a dramatic chiaroscuro effect, emphasizing muscle definition and raw power in a sleek, luxury tech style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgTFF6uyE7Cd1q0KGN_sOf2NxYk8BKZ74gogN7gw9dKoMZxX1Qong7GWZH6rkGhv9tR40Ziznthh_fSEvUsEbQCTZiELcy1eeNVdDMqi6AZ1gaJGeXyhfI6K2RmlVC-8KFrztgtAuOAKi_DlOfGAKUnp92l1oi8C1EWCJAP7SK_XiCeKZHNI4bb2ADkkrsdnGCNA5m9qubWfwVgM-TZ7H_HxLrCbYckBzngwbySayGWJGycjDJ1g_8OtX4-QJHebskset3KnenyuvJ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="px-3 py-1 rounded bg-surface-variant text-white font-label-caps text-[10px] mb-4 inline-block">ATHLETICS</span>
+<h3 class="font-headline-lg text-white mb-1">JAXON REED</h3>
+<p class="text-on-surface-variant text-sm">Redefining human velocity.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-3xl glass-card">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="An wide-angle cinematic shot of a professional extreme snowboarder catching massive air off a mountain ridge during a sunset. The snow is crystalline and glowing with orange and purple light. The snowboarder is silhouetted against a futuristic, high-contrast sky. The image captures the feeling of high-performance energy and extreme luxury lifestyle." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBLJr0sUEz6iXl0G6kK662_YuRhSTKwg2OatiR42Vn05ITs6dCxOmjkcTgcpGIYvO65PCGCO_Ug2rvPgkLrazPEkQMGglDtDAr44EhKyvOzuPUQOzRvBzfgLGmw6v8SGb-VW6TZd_CaptxGo2Sc3drLhxToF0bnuv0uIwLIRhE76-LehgqfDdVWAWkWt_250QLtsMV2RysMyUgSFFza_mWUCM_ju5s-L71uJ-BLBD_Q1j6C-TQwGRqCIdqVGWg2pnF8muqv6-NoRJP')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-12">
+<span class="px-3 py-1 rounded bg-primary text-on-primary font-label-caps text-[10px] mb-4 inline-block">EXTREME</span>
+<h3 class="font-display-md text-white">THE VERTICAL COLLECTIVE</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-section-gap bg-surface-container-lowest relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+
+</div>
+<div class="relative z-10 px-container-padding-mobile md:px-container-padding-desktop max-w-[1400px] mx-auto">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+<div class="space-y-2">
+<div class="font-display-lg text-primary glow-primary">124</div>
+<div class="font-label-caps text-on-surface-variant">PODIUM FINISHES</div>
+</div>
+<div class="space-y-2">
+<div class="font-display-lg text-primary glow-primary">12M+</div>
+<div class="font-label-caps text-on-surface-variant">GLOBAL REACH</div>
+</div>
+<div class="space-y-2">
+<div class="font-display-lg text-primary glow-primary">42</div>
+<div class="font-label-caps text-on-surface-variant">ELITE AMBASSADORS</div>
+</div>
+<div class="space-y-2">
+<div class="font-display-lg text-primary glow-primary">99%</div>
+<div class="font-label-caps text-on-surface-variant">BIO-EFFICENCY</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Highlights -->
+<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop max-w-[1400px] mx-auto">
+<div class="text-center mb-20">
+<span class="font-label-caps text-primary mb-4 block">LIVE FEED</span>
+<h2 class="font-display-md text-display-md-mobile md:text-display-md">#VOLTIXENERGY</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<!-- Social Card -->
+<div class="aspect-square relative group overflow-hidden rounded-xl">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A close-up social media style photo of a sleek metallic VOLTIX energy can sitting on a carbon fiber surface next to a high-end gaming mouse. The lighting is moody with neon blue streaks. The focus is sharp on the condensation on the can, suggesting a cold, refreshing drink in a high-tech setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAmQynhiCx6LG5q-WEWV71CYcLDcgXH8Q1l-YbJWrEB_7VNQpJUcVBYd1PAEw94OzU94w0c39cvvnnwQZuibNYzQ1uXnEN4_HFIXl9lCpeb6nBXWKlWXeDj--TU4ua2etAn-IHzusVy00BXkjW0g9Xi-w7RvBYV4MHRdPKL8hfeAjn92WyReYifq_0a0v-xJG3le0dpAFX7Krhw_Ty5_OY0QTJBK7B-l-enoYgCIrfGjQzg-LRXIEfbYXxANrEf4eP0LlPsyzyQ4r2t')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A stylized photo of a professional athlete's hands gripping a gym barbell, with a glowing digital watch interface visible. The environment is a dark, luxury gym with linear LED lighting. The style is ultra-modern and energetic, highlighting the intersection of human effort and technology." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBzdWram3PJezJdN-y54bx8mIYyH42l4dl9JIf_XwlGS5npJlZpfQxhpJ2GwgLj4VVIoiC0HTiCgDONKALnWRHYQCn7BkQX0O9O9Zy_G9lvW24pqsAjM-rHMyqs-2LmXHYJClKCMNoM57WGnKTwfAvzfIY5wNlNSnc81N4i5ejfV3clnvzbWDMsTHjDhWoTzic5x74ktvl-LhR0SfHyhDIlxMOKuraPf32WV5xPvLGawEDr4ksxJLpaYrSLfs3BUi4--ATYy1SlEVCA')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="share">share</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A dynamic action shot of a racing car's tire spinning at high speed, creating glowing trails of light on a wet track at dusk. The VOLTIX logo is subtly visible on the car's side panel. The mood is fast-paced and high-energy, with a cinematic dark blue and silver color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1HAY1CbnsNuVBGUb_VDGZPo342J99jBuFmc7V56tr9-x9DrfZPi8HX29WeQIpZa8FqzI0vZHioGa8s720fXjY68eY5_-IuPYnZqTOS36YTKnEtXDLNXito33f59X89TnQKE-dg1hcYRDl9o6gfoJDae4xPHuEDBG85SG3QRwAInuB2fwP2gnbawPRp7wXRaf7D9FWokKjec0Rj4oLmgtFsU3f32CPzd-UTl7s-hS0YdPEwhDUqrsO-XKmOvfak37UuKkzpNe14eXE')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="play_arrow">play_arrow</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="An abstract artistic shot of liquid energy swirling in a glass container, with electric blue particles and neon purple glows. The aesthetic is futuristic and high-tech, suggesting advanced science and performance engineering. The image is clean, premium, and visually striking." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVZ3G5f_rcoapPAtGOAB-c90VzAhQoj7M7c1h1q784vcgQhfDAbYzOTjAv8n-lSk2pQdCFkYr1R3_8sF6M1KdoQNdKWo_yIAyxCvXY5gX2_tiZPjc8sh5_bx_r5Vru6yFZt78O92zm2rbbPIFuVwMFWpPHZ8HIfYyc-VEczMukp6WUqPhnq7FYl0bU8pyz9BZGbWeM9pein9AwlsBy7fVtOraJZr_BKHFxELNbhq4w0RK5e4KPNCd_QUlw55-48TblBXzPsPi13LiR')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="chat_bubble">chat_bubble</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A panoramic shot of a modern, neon-lit city skyline at night with a large holographic VOLTIX advertisement floating between skyscrapers. The lighting is cyberpunk-inspired with deep blacks and vibrant electrical accents. The overall feel is that of a high-performance future." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1T2b9IaJ2V6brzoyf3UecskmZmQfRqirhMeX6ry55baYXGE77fymBLoRGYR6uXSBC4P5uQoswjibV1adyjW9HywLLSa-c0bf26d0PBmJjiz0FmhXx_EQKuffAWYuW_WQSqzS-DUd9yc5lsQ67qyhzBFg8qNCqghZUW9DIw5lgrICW3tx-K8OT_ry__gx819pWgWVtWShF0-278fffuUXTVFjUYn1zQNHhXRgoM33a_XeU-vucn3fGvzk-nMTb6K3GU0Fad-qbE_8c')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="add">add</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Partner CTA -->
+<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop">
+<div class="max-w-4xl mx-auto rounded-[3rem] p-1 md:p-2 bg-gradient-to-br from-white/20 to-transparent">
+<div class="bg-surface rounded-[2.8rem] p-12 md:p-20 text-center relative overflow-hidden">
+
+<div class="relative z-10">
+<h2 class="font-display-md text-display-md-mobile md:text-display-md mb-6 uppercase">READY TO JOIN THE <span class="text-primary italic">VOLTIX</span> ELITE?</h2>
+<p class="text-on-surface-variant mb-10 max-w-xl mx-auto">We're always looking for high-performance individuals who push the boundaries of what's possible. Apply to join our ambassador program.</p>
+<button class="bg-white text-black font-label-caps px-12 py-5 rounded-full hover:bg-primary hover:text-white transition-all transform hover:scale-105">
+              APPLY NOW
+            </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-surface-variant">
+<div class="flex flex-col md:flex-row justify-between items-center gap-gutter px-container-padding-mobile md:px-container-padding-desktop py-section-gap w-full">
+<div class="flex flex-col gap-4">
+<a href="index.html" class="cursor-pointer"><div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="bolt">bolt</span>
+<span class="font-display-md text-display-md-mobile text-primary">VOLTIX</span>
+</div></a>
+<p class="font-label-caps text-label-caps opacity-80 hover:opacity-100 cursor-default">© 2024 VOLTIX ENERGY. ALL RIGHTS RESERVED.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6 font-mono text-xs uppercase tracking-wider text-gray-400 py-4 max-w-5xl mx-auto">
+  <a class="hover:text-[#00f2ff] transition-colors" href="index.html">HOME</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="02_product_spectrum.html">PRODUCTS</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="03_core_ingredients.html">SCIENCE</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="04_thunder_blue_deep_dive.html">THUNDER BLUE</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="05_kinetic_edition.html">KINETIC</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="06_cyber_tech_edition.html">CYBER-TECH</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="07_luxury_minimal_edition.html">LUXURY</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="08_sustainability.html">ECO</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="09_about_our_mission.html">MISSION</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="10_team_voltix.html">TEAM</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="11_voltix_pulse.html">PULSE</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="12_faq_support.html">FAQ</a>
+  <a class="hover:text-[#00f2ff] transition-colors text-[#00f2ff] font-bold" href="13_three_js.html">3D LAB</a>
+</div>
+<div class="flex gap-6">
+<a class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</a>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interactions and subtle parallax
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      const glows = document.querySelectorAll('.ambient-glow');
+      glows.forEach((glow, index) => {
+        const factor = (index + 1) * 20;
+        glow.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+      });
+    });
+
+    // Reveal on scroll
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+      observer.observe(card);
+    });
+  </script>
+<!-- Floating All 13 Pages Navigation Widget -->
+<div id="voltix-quick-nav" style="position:fixed;bottom:20px;right:20px;z-index:999999;font-family:sans-serif;">
+  <button onclick="var m=document.getElementById('voltix-nav-popup');m.style.display=m.style.display==='block'?'none':'block';" 
+          style="background:#00f2ff;color:#000;font-weight:bold;font-size:13px;padding:10px 18px;border-radius:30px;border:none;box-shadow:0 4px 20px rgba(0,242,255,0.4);cursor:pointer;display:flex;align-items:center;gap:6px;">
+    ⚡ All 13 Pages Menu
+  </button>
+  <div id="voltix-nav-popup" style="display:none;position:absolute;bottom:45px;right:0;width:260px;background:#111;border:1px solid #333;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,0.9);max-height:380px;overflow-y:auto;">
+    <div style="font-size:11px;color:#888;font-weight:bold;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;padding-left:4px;">Select Any Page (13 Pages):</div>
+    <a href="index.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">01. Home / Main Landing</a>
+    <a href="02_product_spectrum.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">02. Product Spectrum</a>
+    <a href="03_core_ingredients.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">03. Core Ingredients Science</a>
+    <a href="04_thunder_blue_deep_dive.html" style="display:block;padding:6px 10px;color:#00f2ff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">04. Thunder Blue Edition</a>
+    <a href="05_kinetic_edition.html" style="display:block;padding:6px 10px;color:#39ff14;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">05. Kinetic Edition</a>
+    <a href="06_cyber_tech_edition.html" style="display:block;padding:6px 10px;color:#00f2ff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">06. Cyber-Tech Edition</a>
+    <a href="07_luxury_minimal_edition.html" style="display:block;padding:6px 10px;color:#ffac1c;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">07. Luxury Minimal Edition</a>
+    <a href="08_sustainability.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">08. Sustainability & Eco</a>
+    <a href="09_about_our_mission.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">09. About Our Mission</a>
+    <a href="10_team_voltix.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">10. Team VOLTIX</a>
+    <a href="11_voltix_pulse.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">11. VOLTIX Pulse Journal</a>
+    <a href="12_faq_support.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">12. FAQ & Support</a>
+    <a href="13_three_js.html" style="display:block;padding:6px 10px;color:#00f2ff;font-weight:bold;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">13. 3D Interactive Can</a>
+  </div>
+</div>
+</body></html>

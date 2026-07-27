@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOLTIX ENERGY | KINETIC ENERGY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#757575",
+                        "inverse-on-surface": "#303030",
+                        "on-background": "#e2e2e2",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-tertiary": "#303030",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "on-primary": "#303030",
+                        "background": "#000000",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary-container": "#000000",
+                        "surface-bright": "#393939",
+                        "surface-variant": "#353535",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "outline": "#988e90",
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-surface": "#e2e2e2",
+                        "on-secondary": "#303030",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-dim": "#131313",
+                        "surface-tint": "#c6c6c6",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "surface-container": "#1f1f1f",
+                        "on-surface-variant": "#cfc4c5",
+                        "on-tertiary-container": "#757575",
+                        "surface-container-highest": "#353535",
+                        "primary": "#c6c6c6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface": "#131313",
+                        "outline-variant": "#4c4546",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#474747",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "secondary": "#c6c6c6",
+                        "tertiary": "#c6c6c6",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "tertiary-container": "#000000",
+                        "inverse-primary": "#5e5e5e",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-low": "#1b1b1b",
+                        "secondary-container": "#474747",
+                        "on-secondary-container": "#b5b5b5",
+                        "neon-blue": "#00f2ff",
+                        "neon-purple": "#bc00ff",
+                        "neon-green": "#39ff14",
+                        "neon-red": "#ff3131",
+                        "neon-orange": "#ffac1c",
+                        "neon-yellow": "#fdfd00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "160px",
+                        "gutter": "32px",
+                        "container-padding-mobile": "24px",
+                        "unit": "8px",
+                        "container-padding-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-md": ["Montserrat"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-md": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #00f2ff, #bc00ff, #39ff14);
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .skew-section { transform: skewY(-3deg); }
+        .skew-content { transform: skewY(3deg); }
+
+        .bleed-text {
+            white-space: nowrap;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.05;
+            font-size: 20vw;
+            pointer-events: none;
+            z-index: 0;
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        .energy-bar-pulse::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            overflow-x: hidden;
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#0d0d0d] border-b border-white/10 h-16 shadow-md">
+  <div class="flex items-center justify-between px-4 md:px-8 max-w-7xl mx-auto h-full text-white font-sans">
+    <!-- Brand Logo -->
+    <a href="index.html" class="flex items-center gap-2 font-bold text-xl md:text-2xl uppercase tracking-wider text-white decoration-none">
+      <span class="material-symbols-outlined text-[#00f2ff]">bolt</span>
+      <span>VOLTIX</span>
+    </a>
+
+    <!-- Top Links (Desktop) -->
+    <nav class="hidden lg:flex items-center gap-5 text-xs font-mono uppercase tracking-wider text-gray-300">
+      <a href="index.html" class="hover:text-[#00f2ff] py-1 transition-colors">Home</a>
+      <a href="02_product_spectrum.html" class="hover:text-[#00f2ff] py-1 transition-colors">Spectrum</a>
+      <a href="03_core_ingredients.html" class="hover:text-[#00f2ff] py-1 transition-colors">Science</a>
+      
+      <!-- Flavors Dropdown -->
+      <div class="relative group py-1">
+        <button class="hover:text-[#00f2ff] flex items-center gap-1 uppercase text-xs font-mono transition-colors">
+          Editions <span class="text-[10px]">▼</span>
+        </button>
+        <div class="absolute left-0 top-full hidden group-hover:flex flex-col bg-[#1a1a1a] border border-white/20 rounded-lg p-2 min-w-[180px] shadow-2xl z-50">
+          <a href="04_thunder_blue_deep_dive.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#00f2ff] rounded text-xs text-gray-200">Thunder Blue</a>
+          <a href="05_kinetic_edition.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#39ff14] rounded text-xs text-gray-200">Kinetic Edition</a>
+          <a href="06_cyber_tech_edition.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#00f2ff] rounded text-xs text-gray-200">Cyber-Tech Edition</a>
+          <a href="07_luxury_minimal_edition.html" class="px-3 py-1.5 hover:bg-white/10 hover:text-[#ffac1c] rounded text-xs text-gray-200">Luxury Minimal</a>
+        </div>
+      </div>
+
+      <a href="08_sustainability.html" class="hover:text-[#00f2ff] py-1 transition-colors">Eco</a>
+      <a href="09_about_our_mission.html" class="hover:text-[#00f2ff] py-1 transition-colors">Mission</a>
+      <a href="10_team_voltix.html" class="hover:text-[#00f2ff] py-1 transition-colors">Team</a>
+      <a href="11_voltix_pulse.html" class="hover:text-[#00f2ff] py-1 transition-colors">Pulse</a>
+      <a href="12_faq_support.html" class="hover:text-[#00f2ff] py-1 transition-colors">FAQ</a>
+      <a href="13_three_js.html" class="px-2.5 py-1 bg-[#00f2ff]/20 text-[#00f2ff] border border-[#00f2ff]/40 rounded-full hover:bg-[#00f2ff] hover:text-black font-bold transition-all">3D Can</a>
+    </nav>
+
+    <!-- Mobile Button -->
+    <button onclick="var d=document.getElementById('voltix-top-menu');d.style.display=d.style.display==='block'?'none':'block';" class="lg:hidden p-2 text-white bg-white/10 rounded focus:outline-none">
+      <span class="material-symbols-outlined text-2xl">menu</span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="voltix-top-menu" style="display:none;" class="lg:hidden bg-[#0d0d0d] border-b border-white/20 px-6 py-4 font-mono text-xs space-y-2 max-h-[75vh] overflow-y-auto">
+    <a href="index.html" class="block py-1 text-white hover:text-[#00f2ff]">01. Home Landing</a>
+    <a href="02_product_spectrum.html" class="block py-1 text-white hover:text-[#00f2ff]">02. Product Spectrum</a>
+    <a href="03_core_ingredients.html" class="block py-1 text-white hover:text-[#00f2ff]">03. Core Ingredients (Science)</a>
+    <a href="04_thunder_blue_deep_dive.html" class="block py-1 text-gray-300 hover:text-[#00f2ff] pl-3">04. Thunder Blue Edition</a>
+    <a href="05_kinetic_edition.html" class="block py-1 text-gray-300 hover:text-[#39ff14] pl-3">05. Kinetic Edition</a>
+    <a href="06_cyber_tech_edition.html" class="block py-1 text-gray-300 hover:text-[#00f2ff] pl-3">06. Cyber-Tech Edition</a>
+    <a href="07_luxury_minimal_edition.html" class="block py-1 text-gray-300 hover:text-[#ffac1c] pl-3">07. Luxury Minimal Edition</a>
+    <a href="08_sustainability.html" class="block py-1 text-white hover:text-[#00f2ff]">08. Sustainability & Eco</a>
+    <a href="09_about_our_mission.html" class="block py-1 text-white hover:text-[#00f2ff]">09. About Our Mission</a>
+    <a href="10_team_voltix.html" class="block py-1 text-white hover:text-[#00f2ff]">10. Team VOLTIX</a>
+    <a href="11_voltix_pulse.html" class="block py-1 text-white hover:text-[#00f2ff]">11. VOLTIX Pulse Journal</a>
+    <a href="12_faq_support.html" class="block py-1 text-white hover:text-[#00f2ff]">12. FAQ & Support</a>
+    <a href="13_three_js.html" class="block py-1 text-[#00f2ff] font-bold">13. 3D Interactive Can</a>
+  </div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+<div class="bleed-text top-1/4">VOLTIX</div>
+
+<!-- Blurred Kinetic Decor -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-neon-blue/20 blur-[120px] rounded-full animate-pulse"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-neon-purple/20 blur-[120px] rounded-full animate-pulse" style="animation-delay: 2s"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-neon-green/10 blur-[150px] rounded-full rotate-45"></div>
+<div class="relative z-10 container mx-auto px-container-padding-mobile md:px-container-padding-desktop text-center">
+<div class="inline-block glass-card px-6 py-2 rounded-none mb-8 border-neon-blue/30 skew-x-[-12deg]">
+<span class="font-label-caps text-label-caps text-neon-blue tracking-[0.2em] font-black skew-x-[12deg] inline-block">KINETIC ENERGY UNLOCKED</span>
+</div>
+<h1 class="font-display-lg text-[12vw] md:text-display-lg mb-6 leading-none italic font-black uppercase">
+                UNLEASH <br class="md:hidden"/><span class="text-transparent bg-clip-text kinetic-gradient">PURE POWER</span>
+</h1>
+<p class="font-body-lg text-body-md md:text-body-lg max-w-2xl mx-auto mb-10 text-on-surface-variant font-medium">
+                Fuel your performance with clean energy, bold flavors, and unstoppable focus. Engineered for the high-performance lifestyle.
+            </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="w-full md:w-auto kinetic-gradient text-black px-12 py-5 rounded-none font-display-md text-xl italic font-black uppercase hover:shadow-[0_0_50px_rgba(188,0,255,0.6)] transition-all transform hover:-translate-y-2 skew-x-[-12deg]">
+<span class="skew-x-[12deg] inline-block">Shop Now</span>
+</button>
+<button class="w-full md:w-auto glass-card border-white/20 text-white px-12 py-5 rounded-none font-display-md text-xl italic font-black uppercase hover:bg-white/10 transition-all skew-x-[-12deg]">
+<span class="skew-x-[12deg] inline-block">Explore</span>
+</button>
+</div>
+<!-- Floating Can -->
+<div class="mt-16 animate-float relative z-20">
+<img class="mx-auto w-full max-w-[320px] md:max-w-[450px] drop-shadow-[0_0_50px_rgba(0,242,255,0.3)]" data-alt="A single sleek black Voltix energy can floating in mid-air against a dark cinematic background. Neon electric blue and purple lightning strikes arc around the can." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKOmG4u6v0UfJGfOn1Q5jnt8F462DufsAFhBKgcUCS7prQKIqG1Ss1JRi1eCLnJRDIboMsEIB79COrVRHwWCKHBHB47ug5RXnP1ghGxxum9Fv9uJsR82tzCN5hjNECgzYChPVYBTvvWP8UfbLvaUquRCD--veE65oQTCIGHHzsnTh3di0OSO69gOgnYlvyFPxYPJ7P8gzZnrVvbp0wz21qnYkZb05fIkA581q-I8TJFqNpux1k18sATDTEXIVG0znmq1Wa50bffZnZ"/>
+</div>
+</div>
+</section>
+<!-- Featured Flavours - Skewed Section -->
+<section class="py-section-gap bg-surface-container-lowest skew-section overflow-visible" id="flavors">
+<div class="skew-content">
+<div class="container mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16">
+<div class="text-left">
+<h2 class="font-display-md text-display-md md:text-[80px] mb-4 uppercase italic font-black leading-none">THE CORE<br/><span class="text-neon-purple">SPECTRUM</span></h2>
+</div>
+<p class="font-body-lg text-on-surface-variant max-w-sm mb-2 font-medium">Engineered flavors designed to hit different. Pick your power source.</p>
+</div>
+<!-- Horizontal Scrolling Carousel -->
+<div class="flex gap-gutter overflow-x-auto pb-12 hide-scrollbar snap-x snap-mandatory">
+<!-- Card 1 -->
+<div class="flex-none w-[300px] md:w-[400px] glass-card p-8 rounded-none border-l-4 border-l-neon-blue snap-center group hover:bg-white/5 transition-all">
+<div class="h-64 mb-8 flex items-center justify-center transform group-hover:scale-110 transition-transform">
+<img class="h-full object-contain" data-alt="Thunder Blue energy can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3i1_rcPOgFZ1JkJTOxJMP52WMWwXhdwl6H10vaDmNLkzehfu84EwJS-cnZCmFmv09J6nLG7IWup3SvCJ8tZC1scYrfQy_GHU8h8XaUPXNGX3qgH41BoOkeZCn6RscigVcXavs31Fh5PXi6IZz2R6XNfdP0ZkUYyNItoCKmyYQuUjqwxHVAXO58NfZsugHFl7X5tuj3Fjc73aNBCdrTeQOYVJ3XUGRJ7jgQxbGE6f09Flr-2WNo1uySAbIwAFn7IOQp_jJaud_PX3i"/>
+</div>
+<h3 class="font-display-md text-2xl mb-4 italic font-black uppercase text-neon-blue">Thunder Blue</h3>
+<div class="w-full bg-white/5 h-1 rounded-full mb-8 energy-bar-pulse">
+<div class="bg-neon-blue h-full w-[95%] shadow-[0_0_15px_#00f2ff]"></div>
+</div>
+<button class="w-full py-4 rounded-none border border-neon-blue text-neon-blue font-black italic uppercase hover:bg-neon-blue hover:text-black transition-all">Add to Cart</button>
+</div>
+<!-- Card 2 -->
+<div class="flex-none w-[300px] md:w-[400px] glass-card p-8 rounded-none border-l-4 border-l-neon-red snap-center group hover:bg-white/5 transition-all">
+<div class="h-64 mb-8 flex items-center justify-center transform group-hover:scale-110 transition-transform">
+<img class="h-full object-contain" data-alt="Inferno Red energy can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARYSfVYT4iSMcsCLJqBbj_Z0XdaoXPJtQLynGtlze9KkbHHP-alJ1w-SxQ4BsFV-jALlQYKNzWC-ia2tyC2szk8QwbDPeggLh3bY6oVW0Jyul6GXH5jAcmy25Jyq0U2bVFiNiPOsrqSNsvtcfzMl6oRvQf0KtiJFdfWMaAskLRSHa3Nk0ureXHzEa3kheF7CtmhhaXEYTQ937bvd1UGvY0h61DfyTblbOLyVR3xwfbkKsVFyfWSXV63yySN12sRe1W3_U5dFhh0_7H"/>
+</div>
+<h3 class="font-display-md text-2xl mb-4 italic font-black uppercase text-neon-red">Inferno Red</h3>
+<div class="w-full bg-white/5 h-1 rounded-full mb-8 energy-bar-pulse">
+<div class="bg-neon-red h-full w-[98%] shadow-[0_0_15px_#ff3131]"></div>
+</div>
+<button class="w-full py-4 rounded-none border border-neon-red text-neon-red font-black italic uppercase hover:bg-neon-red hover:text-black transition-all">Add to Cart</button>
+</div>
+<!-- Card 3 -->
+<div class="flex-none w-[300px] md:w-[400px] glass-card p-8 rounded-none border-l-4 border-l-neon-yellow snap-center group hover:bg-white/5 transition-all">
+<div class="h-64 mb-8 flex items-center justify-center transform group-hover:scale-110 transition-transform">
+<img class="h-full object-contain" data-alt="Citrus Charge energy can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAxIVY9GhoOZqJEoq8Q0pb7NjAkSs13N-7xEEoxO_G8FpcU68tQMMMdFbnski9dMLAKaBeh6VotUQX3zVEANzCkeiR04Q-XUXIFdQCF9vUxyPfuTHBWHen5A6L54B6OLgkBkzFINSUWPAsln2iG9KNN4WWZE511dYtN_ADMePJrvg46og8J7C22Vg5JBtbKoWIn8P8p25ztqSc2iUSG6TndwFtU_yjIF5j6uiBrboxOa1Cjgx2_-O5atiwJMoF2GPGxgwswHCRTRtl"/>
+</div>
+<h3 class="font-display-md text-2xl mb-4 italic font-black uppercase text-neon-yellow">Citrus Charge</h3>
+<div class="w-full bg-white/5 h-1 rounded-full mb-8 energy-bar-pulse">
+<div class="bg-neon-yellow h-full w-[88%] shadow-[0_0_15px_#fdfd00]"></div>
+</div>
+<button class="w-full py-4 rounded-none border border-neon-yellow text-neon-yellow font-black italic uppercase hover:bg-neon-yellow hover:text-black transition-all">Add to Cart</button>
+</div>
+<!-- Card 4 -->
+<div class="flex-none w-[300px] md:w-[400px] glass-card p-8 rounded-none border-l-4 border-l-neon-purple snap-center group hover:bg-white/5 transition-all">
+<div class="h-64 mb-8 flex items-center justify-center transform group-hover:scale-110 transition-transform">
+<img class="h-full object-contain" data-alt="Berry Rush energy can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_wozBB5JXXNrBEpaf0H4Xnh51Al9vWNrwcyM89DNGpJfn6yBni4uy4Rvyqmepw2WzGgDcFgxdPMqh5WtpsgTO27Ih2K6aDpb1LU738WyWLNDotK8SqILs7G7cl9Sv4ZeLnzrs8Trq9pBn5q4pEdDg3brI-cdoP3FdY4ldLLhMo5bkSLXpc4O3Wz0k6CJOjxLT5nYZbTtZKoEfDsiJsUwKfAOL3Gx2_a8Zp-W955oH73aL3E_eBBWMuZOoBx-bL7kSF0DgO6qkrjIx"/>
+</div>
+<h3 class="font-display-md text-2xl mb-4 italic font-black uppercase text-neon-purple">Berry Rush</h3>
+<div class="w-full bg-white/5 h-1 rounded-full mb-8 energy-bar-pulse">
+<div class="bg-neon-purple h-full w-[92%] shadow-[0_0_15px_#bc00ff]"></div>
+</div>
+<button class="w-full py-4 rounded-none border border-neon-purple text-neon-purple font-black italic uppercase hover:bg-neon-purple hover:text-black transition-all">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why VOLTIX - Staggered Grid -->
+<section class="py-section-gap relative overflow-hidden" id="features">
+<div class="bleed-text bottom-1/4 -right-20 text-neon-green/10">HUMAN OPTIMIZATION</div>
+<div class="container mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="lg:w-1/2">
+<h2 class="font-display-lg text-display-md md:text-[64px] mb-12 italic font-black uppercase leading-tight">
+                        ENGINEERED FOR <br/>
+<span class="text-transparent bg-clip-text kinetic-gradient">ULTIMATE GAINS</span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="flex flex-col gap-4 group">
+<div class="w-12 h-12 flex items-center justify-center bg-neon-blue/10 rounded-none skew-x-[-12deg] group-hover:bg-neon-blue transition-colors">
+<span class="material-symbols-outlined text-neon-blue group-hover:text-black text-3xl skew-x-[12deg]" data-weight="fill">bolt</span>
+</div>
+<h4 class="font-display-md text-xl italic font-black uppercase">Instant Energy</h4>
+<p class="text-on-surface-variant font-medium">Rapid-release formula that hits exactly when you need it most.</p>
+</div>
+<div class="flex flex-col gap-4 group">
+<div class="w-12 h-12 flex items-center justify-center bg-neon-purple/10 rounded-none skew-x-[-12deg] group-hover:bg-neon-purple transition-colors">
+<span class="material-symbols-outlined text-neon-purple group-hover:text-black text-3xl skew-x-[12deg]" data-weight="fill">block</span>
+</div>
+<h4 class="font-display-md text-xl italic font-black uppercase">Zero Sugar</h4>
+<p class="text-on-surface-variant font-medium">All the rush, none of the crash. Powered by premium sweeteners.</p>
+</div>
+<div class="flex flex-col gap-4 group">
+<div class="w-12 h-12 flex items-center justify-center bg-neon-green/10 rounded-none skew-x-[-12deg] group-hover:bg-neon-green transition-colors">
+<span class="material-symbols-outlined text-neon-green group-hover:text-black text-3xl skew-x-[12deg]" data-weight="fill">water_drop</span>
+</div>
+<h4 class="font-display-md text-xl italic font-black uppercase">Electrolytes</h4>
+<p class="text-on-surface-variant font-medium">Hydration support to keep your body operating at peak voltage.</p>
+</div>
+<div class="flex flex-col gap-4 group">
+<div class="w-12 h-12 flex items-center justify-center bg-neon-red/10 rounded-none skew-x-[-12deg] group-hover:bg-neon-red transition-colors">
+<span class="material-symbols-outlined text-neon-red group-hover:text-black text-3xl skew-x-[12deg]" data-weight="fill">medical_services</span>
+</div>
+<h4 class="font-display-md text-xl italic font-black uppercase">Vitamin B Complex</h4>
+<p class="text-on-surface-variant font-medium">Essential nutrients to support cognitive and physical performance.</p>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 relative">
+<div class="absolute -inset-10 kinetic-gradient blur-[120px] opacity-20 -z-10"></div>
+<img class="w-full grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl border border-white/5" data-alt="Macro close-up of Voltix can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGeyGVYk2mAxUCpTLRiLseirQLB88WWE3DcLRmIdwC5M9p38GAB7z23hedXWD6kqVBBUc0nFhC4jpCgSuf6CPa-zGFaw1j_ZK3j4dNcSxrohzgK4AisbqonFFM-pDd3ugHWbl-x1O1T_42zLmws7sFRNuY12bJL-GKt5yEAM2u7UDLN-u_benzfB0rQI9YJrZbQpnAY6v56Tt1Y62FCn1_D_AC5w9cRVDJVEK6vY3YUoEoZuAY0jYirY2FW6a7UVvVqaZK5ldVSFnw"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Performance Stats - Inverted Color Grid -->
+<section class="py-section-gap skew-section bg-white text-black" id="stats">
+<div class="skew-content">
+<div class="container mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-y border-black">
+<div class="p-16 border-b md:border-b-0 md:border-r border-black flex flex-col justify-center items-center group overflow-hidden relative">
+<span class="font-display-lg text-display-md font-black italic mb-2 relative z-10">10M+</span>
+<span class="font-label-caps text-sm tracking-widest font-black opacity-40 relative z-10">UNITS SHIPPED</span>
+<div class="absolute inset-0 bg-neon-blue opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="p-16 border-b md:border-b-0 md:border-r border-black flex flex-col justify-center items-center group overflow-hidden relative">
+<span class="font-display-lg text-display-md font-black italic mb-2 relative z-10">95%</span>
+<span class="font-label-caps text-sm tracking-widest font-black opacity-40 relative z-10">SUCCESS RATE</span>
+<div class="absolute inset-0 bg-neon-purple opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="p-16 flex flex-col justify-center items-center group overflow-hidden relative">
+<span class="font-display-lg text-display-md font-black italic mb-2 relative z-10">150+</span>
+<span class="font-label-caps text-sm tracking-widest font-black opacity-40 relative z-10">NODES ONLINE</span>
+<div class="absolute inset-0 bg-neon-green opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Showcase -->
+<section class="py-section-gap">
+<div class="container mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="relative w-full h-[700px] overflow-hidden border border-white/5">
+<div class="absolute inset-0 bg-cover bg-fixed bg-center scale-110" data-alt="Zero-gravity warehouse" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmdZ6idtOxGsRpiYOMMXQcHHpqdLDLCnI870ISvZBQMujLICIgEcSEA0rPYEp2rFCF64CA3ZdHt7-HhXvVZATK3LqirpR7bu9gwIJ2jaJbQz99rprpEBHRuYhjN1WISNBtMf7_e_FV6KKQd4c31TPkVAbxKwMxXrlpZvF5_nYe6syMU9li5usU0aVEbVh2wJ8kmuPiNKBL5mnq1ns4VEaJTb7WeX9292qr9V4-PrA_RUvJQJbgeaYQukg08mogjDLTCyATsQlJeTVo')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent flex flex-col justify-center p-12 md:p-24">
+<h2 class="font-display-lg text-display-md md:text-[80px] italic font-black uppercase leading-[0.9] mb-8 max-w-2xl">
+                        THE ENERGY OF <br/>
+<span class="text-neon-blue">TOMORROW</span> <br/>
+<span class="italic text-white">TODAY</span>
+</h2>
+<p class="font-body-lg text-on-surface-variant max-w-md mb-10 font-medium border-l-4 border-neon-purple pl-6">
+                        Experience the intersection of high-performance nutrition and cyberpunk aesthetics. Every can is a piece of futuristic engineering.
+                    </p>
+<button class="w-fit px-12 py-5 kinetic-gradient text-black font-black italic uppercase skew-x-[-12deg] hover:scale-105 transition-transform">
+<span class="skew-x-[12deg] inline-block">VIEW CAMPAIGN</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-section-gap relative overflow-hidden">
+<div class="bleed-text top-1/2 -left-40 rotate-90 text-neon-purple/10">SUBSCRIBE</div>
+<div class="container mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="glass-card p-12 md:p-24 rounded-none border-t-8 border-neon-green text-center relative overflow-hidden">
+<h2 class="font-display-lg text-display-md italic font-black uppercase mb-6">JOIN THE <span class="text-neon-green">CORE</span></h2>
+<p class="font-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto font-medium">Get exclusive early access to new flavors, limited edition drops, and performance tips from the VOLTIX Labs.</p>
+<form class="flex flex-col md:flex-row gap-0 max-w-2xl mx-auto skew-x-[-12deg]">
+<input class="flex-grow bg-white/5 border-2 border-white/10 px-8 py-5 focus:border-neon-green focus:ring-0 text-white placeholder:opacity-40 font-bold skew-x-[0deg]" placeholder="Enter your email" type="email"/>
+<button class="bg-neon-green text-black font-black italic uppercase px-12 py-5 hover:bg-white transition-all" type="submit">
+<span class="inline-block">SUBSCRIBE</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-20 bg-black border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-start px-container-padding-mobile md:px-container-padding-desktop w-full gap-16">
+<div class="flex flex-col items-start gap-4">
+<span class="font-display-md text-display-md italic font-black uppercase text-3xl">VOLTIX</span>
+<p class="font-label-caps text-label-caps opacity-40 font-bold max-w-xs">© 2024 VOLTIX ENERGY SYSTEMS. ALL RIGHTS RESERVED. HARNESS THE CORE.</p>
+</div>
+<div class="grid grid-cols-2 gap-x-16 gap-y-4 font-display-md italic font-black uppercase text-sm">
+<a class="text-on-surface-variant hover:text-neon-blue transition-colors" href="02_product_spectrum.html">FLAVORS</a>
+<a class="text-on-surface-variant hover:text-neon-purple transition-colors" href="03_core_ingredients.html">FEATURES</a>
+<a class="text-on-surface-variant hover:text-neon-green transition-colors" href="08_sustainability.html">STATS</a>
+<a class="text-on-surface-variant hover:text-neon-red transition-colors" href="12_faq_support.html">SUPPORT</a>
+</div>
+<div class="flex gap-6">
+<a class="w-14 h-14 border-2 border-white/5 flex items-center justify-center hover:border-neon-blue group transition-all skew-x-[-12deg]" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-neon-blue skew-x-[12deg]">public</span>
+</a>
+<a class="w-14 h-14 border-2 border-white/5 flex items-center justify-center hover:border-neon-purple group transition-all skew-x-[-12deg]" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-neon-purple skew-x-[12deg]">share</span>
+</a>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-6 font-mono text-xs uppercase tracking-wider text-gray-400 py-4 max-w-5xl mx-auto">
+  <a class="hover:text-[#00f2ff] transition-colors" href="index.html">HOME</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="02_product_spectrum.html">PRODUCTS</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="03_core_ingredients.html">SCIENCE</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="04_thunder_blue_deep_dive.html">THUNDER BLUE</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="05_kinetic_edition.html">KINETIC</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="06_cyber_tech_edition.html">CYBER-TECH</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="07_luxury_minimal_edition.html">LUXURY</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="08_sustainability.html">ECO</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="09_about_our_mission.html">MISSION</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="10_team_voltix.html">TEAM</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="11_voltix_pulse.html">PULSE</a>
+  <a class="hover:text-[#00f2ff] transition-colors" href="12_faq_support.html">FAQ</a>
+  <a class="hover:text-[#00f2ff] transition-colors text-[#00f2ff] font-bold" href="13_three_js.html">3D LAB</a>
+</div>
+</footer>
+<button class="fixed bottom-10 right-10 z-[100] w-20 h-20 kinetic-gradient text-black flex items-center justify-center hover:scale-110 transition-transform md:hidden shadow-[0_0_50px_rgba(0,242,255,0.4)] skew-x-[-12deg]">
+<span class="material-symbols-outlined font-black text-3xl skew-x-[12deg]">shopping_cart</span>
+</button>
+<script>
+    // Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.glass-card, section h2, section img').forEach(el => {
+        el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000', 'ease-out');
+        observer.observe(el);
+    });
+</script>
+<!-- Floating All 13 Pages Navigation Widget -->
+<div id="voltix-quick-nav" style="position:fixed;bottom:20px;right:20px;z-index:999999;font-family:sans-serif;">
+  <button onclick="var m=document.getElementById('voltix-nav-popup');m.style.display=m.style.display==='block'?'none':'block';" 
+          style="background:#00f2ff;color:#000;font-weight:bold;font-size:13px;padding:10px 18px;border-radius:30px;border:none;box-shadow:0 4px 20px rgba(0,242,255,0.4);cursor:pointer;display:flex;align-items:center;gap:6px;">
+    ⚡ All 13 Pages Menu
+  </button>
+  <div id="voltix-nav-popup" style="display:none;position:absolute;bottom:45px;right:0;width:260px;background:#111;border:1px solid #333;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,0.9);max-height:380px;overflow-y:auto;">
+    <div style="font-size:11px;color:#888;font-weight:bold;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;padding-left:4px;">Select Any Page (13 Pages):</div>
+    <a href="index.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">01. Home / Main Landing</a>
+    <a href="02_product_spectrum.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">02. Product Spectrum</a>
+    <a href="03_core_ingredients.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">03. Core Ingredients Science</a>
+    <a href="04_thunder_blue_deep_dive.html" style="display:block;padding:6px 10px;color:#00f2ff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">04. Thunder Blue Edition</a>
+    <a href="05_kinetic_edition.html" style="display:block;padding:6px 10px;color:#39ff14;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">05. Kinetic Edition</a>
+    <a href="06_cyber_tech_edition.html" style="display:block;padding:6px 10px;color:#00f2ff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">06. Cyber-Tech Edition</a>
+    <a href="07_luxury_minimal_edition.html" style="display:block;padding:6px 10px;color:#ffac1c;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">07. Luxury Minimal Edition</a>
+    <a href="08_sustainability.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">08. Sustainability & Eco</a>
+    <a href="09_about_our_mission.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">09. About Our Mission</a>
+    <a href="10_team_voltix.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">10. Team VOLTIX</a>
+    <a href="11_voltix_pulse.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">11. VOLTIX Pulse Journal</a>
+    <a href="12_faq_support.html" style="display:block;padding:6px 10px;color:#fff;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">12. FAQ & Support</a>
+    <a href="13_three_js.html" style="display:block;padding:6px 10px;color:#00f2ff;font-weight:bold;font-size:12px;text-decoration:none;border-radius:6px;" onmouseover="this.style.background='#222'" onmouseout="this.style.background='transparent'">13. 3D Interactive Can</a>
+  </div>
+</div>
+</body></html>
